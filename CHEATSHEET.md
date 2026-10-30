@@ -171,6 +171,7 @@
 | `be` | `bundle exec` | Run a gem's binary in bundle context |
 | `bi` | `bundle install` | Install dependencies |
 | `bu` | `bundle update` | Update dependencies |
+| `bui` | `bundle update-interactive`, installing the gem if missing | Pick updates one by one with changelogs |
 | `bo` | `bundle outdated` | What needs updating? |
 
 ## macOS

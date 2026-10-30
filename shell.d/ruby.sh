@@ -154,6 +154,15 @@ alias bi='bundle install'
 alias bu='bundle update'
 alias bo='bundle outdated'
 
+# bui: bundle update-interactive, installing the gem into the current ruby
+# first if needed. https://github.com/mattbrictson/bundle_update_interactive
+bui() {
+  if ! gem list -i bundle_update_interactive > /dev/null 2>&1; then
+    gem install bundle_update_interactive || return 1
+  fi
+  bundle update-interactive "$@"
+}
+
 export RUBY_YJIT_ENABLE=1
 
 # spring is very problematic on latest macOS
