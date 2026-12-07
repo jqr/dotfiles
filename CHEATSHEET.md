@@ -59,6 +59,7 @@
 | `glms` | Log vs main with diffstat | Scope of this branch by file |
 | `glp` | Log with full patch (what changed) | Show me actual changes (great for search!) |
 | `glpm` | Log with patch, only commits not on main | Review this branch's changes in detail |
+| `glpo` | Log with patch, only commits not on origin | Review exactly what I'm about to push |
 | `glg` | Log with graph of branches | Visualize branch topology |
 | `gcd` | All commits by date across all branches | What has everyone been up to? |
 | `gcda <author>` | Same filtered by author | What has one person been up to? |
@@ -120,6 +121,7 @@
 |-------|-------------|-----|
 | `gp` | Pull with rebase | Get latest and replay my work on top |
 | `gu` | Push current branch to origin | Ship it |
+| `guf` | Force push with lease (+ if-includes) | Ship a rebased/amended branch without clobbering others' work |
 | `gf` | Fetch | Refresh remote branches |
 | `gfa` | Fetch all remotes | Refresh remote branches from all remotes |
 | `grb [name]` | Create + push remote branch (defaults to current branch name) | Make this branch into a remote branch |

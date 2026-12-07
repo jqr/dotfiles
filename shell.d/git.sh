@@ -10,6 +10,7 @@
 # ga = git add
 # gc = git commit
 # gu = git upload: git push really
+# guf = git upload force: safe force push (with lease)
 # gb = git branch: shows local branches
 # gbr = git branch remote: shows remote branches
 # grb = git remote branch: makes a new remote branch
@@ -93,6 +94,11 @@ alias glp='gl -p'
 # git log patch main: ... only show commits different from main
 glpm() {
   glp "$(git_main_branch).."
+}
+# git log patch origin: ... only show commits not on origin, with full patch
+glpo() {
+  _git_require_origin || return
+  glp "origin/$(current_git_branch).."
 }
 
 # git log graph: history with fancy graph and branches, great for simple branching.
@@ -308,6 +314,12 @@ gp() {
 function gu() {
   _git_require_origin || return
   git push origin HEAD || (notify "push failed" "Git" && false)
+}
+
+# git upload force: safe force push after a rebase/amend. --force-with-lease refuses if the remote moved since you last fetched; --force-if-includes also refuses if a background fetch updated the remote-tracking ref without you integrating it.
+function guf() {
+  _git_require_origin || return
+  git push --force-with-lease --force-if-includes origin HEAD || (notify "force push failed" "Git" && false)
 }
 
 # git rebase interactive: opens your editor with a list of commits that haven't been pushed, then allows you to edit/remove/squash them, use gcam to modify commits and grc to continue, git rebase --abort to GTFO.
