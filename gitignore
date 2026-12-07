@@ -5,3 +5,5 @@ Thumbs.db
 .claude/worktrees
 .claude/.cc-writes/
 .direnv
+
+**/.claude/settings.local.json
